@@ -9,7 +9,7 @@ Natural language Jira interaction using the official Atlassian CLI (`acli`) or A
 
 ## Content Format
 
-All Jira content fields, including descriptions and comment bodies, must use serialized Atlassian Document Format (ADF) JSON when creating or updating content. Do not use Jira wiki markup or plain-text payloads for these fields. Scalar fields such as summaries, labels, assignees, and statuses remain unchanged.
+For every Jira write, descriptions must be serialized Atlassian Document Format (ADF) JSON, even when the source material is plain prose or Jira wiki markup. Never send a description as raw text or wiki markup such as `h2.` or `h3.`. Apply the same ADF requirement to comment bodies and other rich-text content fields. Scalar fields such as summaries, labels, assignees, and statuses remain unchanged.
 
 ## Backend Detection
 

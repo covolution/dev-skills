@@ -103,7 +103,8 @@ Change issue status.
 3. Execute:
    mcp__atlassian__transitionJiraIssue(
      issueKey: "PROJ-123",
-     transitionId: "31"
+     transitionId: "31",
+     comment: '{"version":1,"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"Completed and deployed"}]}]}'
    )
 ```
 
@@ -288,7 +289,7 @@ curl -s -u "$JIRA_USER:$JIRA_API_TOKEN" \
 
 ### Atlassian Document Format (ADF)
 
-Descriptions and comment bodies must be serialized ADF JSON. Do not use Jira wiki markup or plain text:
+Descriptions and comment bodies must be serialized ADF JSON. Convert prose or Jira wiki markup into ADF before sending it; never send raw text or markup such as `h2.` or `h3.`:
 
 ```json
 {
@@ -339,7 +340,7 @@ Descriptions and comment bodies must be serialized ADF JSON. Do not use Jira wik
      projectKey: "PROJ",
      issueType: "Task",
      summary: "Implement feature X",
-     description: "Details here...",
+     description: '{"version":1,"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"Details here..."}]}]}',
      assignee: "<account_id_from_step_1>"
    )
 ```

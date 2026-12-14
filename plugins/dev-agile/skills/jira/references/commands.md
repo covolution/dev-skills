@@ -123,6 +123,8 @@ See `references/mcp.md` for the full JQL field/operator reference — JQL syntax
 
 ## Creating Issues
 
+For `--description`, `--description-file`, `--from-json`, or `--editor`, ensure the submitted description is serialized ADF JSON. Do not send raw prose or Jira wiki markup.
+
 ```bash
 # Minimal creation
 acli jira workitem create \
